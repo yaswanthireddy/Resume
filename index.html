@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gogireddy Yaswanthi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0c10;
+    --surface: #13151c;
+    --card: #1a1c26;
+    --accent: #c8a96e;
+    --accent2: #7b9cde;
+    --text: #e8e4d9;
+    --muted: #8a8578;
+    --border: rgba(200,169,110,0.15);
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(11,12,16,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  h1 em { font-style: italic; color: var(--accent); }
+
+  .hero-sub {
+    max-width: 540px;
+    font-size: 1.05rem;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 0.85rem 2.2rem;
+    border-radius: 2px;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-primary { background: var(--accent); color: #0b0c10; font-weight: 500; }
+  .btn-primary:hover { background: #dfc07e; }
+  .btn-outline { border: 1px solid var(--border); color: var(--text); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-line {
+    position: absolute;
+    right: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 35vw; height: 1px;
+    background: linear-gradient(to left, transparent, var(--accent));
+    opacity: 0.2;
+  }
+
+  .section-wrap { position: relative; z-index: 1; }
+
+  section {
+    padding: 6rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 3rem;
+    line-height: 1.15;
+  }
+
+  h2 em { font-style: italic; color: var(--accent); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p { color: var(--muted); font-size: 1rem; margin-bottom: 1.25rem; line-height: 1.8; }
+
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.3s;
+  }
+  .stat-card:hover { border-color: var(--accent); }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label { font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+  .skills-bg { background: var(--surface); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-group:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+  .skill-group-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-items { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .skill-item {
+    font-size: 0.88rem;
+    color: var(--text);
+    padding: 0.2rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .skill-item::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .project-card:hover { border-color: rgba(200,169,110,0.4); transform: translateY(-5px); }
+  .project-card:hover::after { transform: scaleX(1); }
+
+  .project-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(200,169,110,0.35);
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .project-points { list-style: none; }
+  .project-points li {
+    color: var(--muted);
+    font-size: 0.88rem;
+    padding: 0.35rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .project-points li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+
+  .tech-badge {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.65rem;
+    background: rgba(200,169,110,0.08);
+    border: 1px solid rgba(200,169,110,0.2);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-meta { color: var(--muted); font-size: 0.85rem; }
+  .exp-org-name { font-weight: 500; color: var(--text); margin-bottom: 0.3rem; }
+  .exp-period { color: var(--accent); font-size: 0.78rem; margin-top: 0.5rem; }
+  .exp-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .exp-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; }
+
+  .exp-points { list-style: none; }
+  .exp-points li {
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 0.4rem 0;
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.65;
+  }
+  .exp-points li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: border-color 0.3s;
+  }
+  .edu-card:hover { border-color: var(--accent); }
+
+  .edu-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    background: rgba(200,169,110,0.1);
+    border: 1px solid rgba(200,169,110,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .edu-degree { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.5rem; line-height: 1.3; }
+  .edu-school { color: var(--accent); font-size: 0.85rem; margin-bottom: 0.35rem; font-weight: 500; }
+  .edu-meta { color: var(--muted); font-size: 0.8rem; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+
+  .cert-list { display: flex; flex-direction: column; gap: 0.85rem; }
+
+  .cert-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem 1.4rem;
+    font-size: 0.88rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.3s;
+  }
+  .cert-item:hover { border-color: var(--accent); }
+
+  .cert-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  .activities-list { list-style: none; }
+  .activities-list li {
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+    padding-left: 1.4rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.6;
+  }
+  .activities-list li:last-child { border-bottom: none; }
+  .activities-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.78rem; top: 0.55rem; }
+
+  .contact-wrap { text-align: center; }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+
+  .contact-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .contact-link:hover { color: var(--accent); }
+  .contact-link svg { width: 22px; height: 22px; }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.7rem; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    .about-grid, .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+    .hero-line { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">G.Yaswanthi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#internship">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="section-wrap">
+  <div id="hero">
+    <div class="hero-eyebrow">Information Technology · Dornala, Andhra Pradesh</div>
+    <h1>Gogireddy<br /><em>Yaswanthi</em></h1>
+    <p class="hero-sub">
+      B.Tech IT graduate passionate about full-stack Java development, deep learning,
+      and building software that creates real-world impact.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-outline" href="#contact">Get in Touch</a>
+    </div>
+    <div class="hero-line"></div>
+  </div>
+</div>
+
+<div class="section-wrap">
+  <section id="about">
+    <div class="section-label">Who I Am</div>
+    <h2>Curious engineer,<br /><em>driven to grow</em></h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a B.Tech Information Technology graduate (2025) from Lakireddy Balireddy College
+          of Engineering, Vijayawada, with a strong foundation in Core Java, J2EE, web technologies,
+          and applied machine learning.
+        </p>
+        <p>
+          I enjoy building end-to-end solutions — from CNN-based skin cancer detection systems
+          with Explainable AI to full-stack hospital management systems using Java Servlets,
+          JDBC, and MySQL.
+        </p>
+        <p>
+          I'm seeking a challenging role where I can apply my skills, keep growing, and
+          contribute meaningfully to an organization's success.
+        </p>
+      </div>
+      <div class="about-stats reveal reveal-delay-1">
+        <div class="stat-card">
+          <div class="stat-number">8.2</div>
+          <div class="stat-label">GPA · B.Tech IT</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">94%</div>
+          <div class="stat-label">Intermediate Score</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="section-wrap skills-bg">
+  <section id="skills">
+    <div class="section-label">Technical Toolkit</div>
+    <h2>Skills &amp; Technologies</h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-label">Core Java</div>
+        <div class="skill-items">
+          <div class="skill-item">OOPs — Inheritance, Encapsulation, Polymorphism, Abstraction</div>
+          <div class="skill-item">Exception Handling</div>
+          <div class="skill-item">Multithreading</div>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-1">
+        <div class="skill-group-label">J2EE &amp; Backend</div>
+        <div class="skill-items">
+          <div class="skill-item">JDBC</div>
+          <div class="skill-item">Servlets</div>
+          <div class="skill-item">JSP</div>
+          <div class="skill-item">Session Management &amp; RequestDispatcher</div>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-2">
+        <div class="skill-group-label">Frontend</div>
+        <div class="skill-items">
+          <div class="skill-item">HTML</div>
+          <div class="skill-item">CSS</div>
+          <div class="skill-item">JavaScript</div>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-label">Database &amp; AI / ML</div>
+        <div class="skill-items">
+          <div class="skill-item">Oracle SQL</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="section-wrap">
+  <section id="projects">
+    <div class="section-label">What I've Built</div>
+    <h2>Featured Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-tag">Deep Learning · Healthcare · XAI</div>
+        <div class="project-title">Skin Cancer Detection using CNN &amp; Explainable AI</div>
+        <ul class="project-points">
+          <li>Developed a CNN model for multi-class skin lesion image classification.</li>
+          <li>Applied Grad-CAM to generate visual heatmaps explaining model decisions, improving interpretability for clinical use.</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tech-badge">CNN</span>
+          <span class="tech-badge">Grad-CAM</span>
+          <span class="tech-badge">Deep Learning</span>
+          <span class="tech-badge">Python</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-tag">Full Stack · Java · Web Application</div>
+        <div class="project-title">Hospital Management System</div>
+        <ul class="project-points">
+          <li>Built a web application for managing patient records with full CRUD operations.</li>
+          <li>Implemented Java Servlets and JDBC with MySQL for robust server-side logic.</li>
+          <li>Designed frontend forms with HTML/CSS and handled GET/POST HTTP communication.</li>
+          <li>Implemented session management and navigation using RequestDispatcher.</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tech-badge">Java</span>
+          <span class="tech-badge">JDBC</span>
+          <span class="tech-badge">Servlets</span>
+          <span class="tech-badge">HTML / CSS</span>
+          <span class="tech-badge">MySQL</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-tag">Computer Vision · Python · Internship</div>
+        <div class="project-title">Rubik's Cube Solver</div>
+        <ul class="project-points">
+          <li>Built a Rubik's Cube Solver using Python and computer vision.</li>
+          <li>Used OpenCV for real-time color detection across all six cube faces.</li>
+          <li>Applied Kociemba's algorithm for computing the optimal solution sequence.</li>
+          <li>Enhanced performance via improved image processing and optimization techniques.</li>
+        </ul>
+        <div class="project-tech">
+          <span class="tech-badge">OpenCV</span>
+          <span class="tech-badge">Kociemba Algorithm</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<div class="section-wrap skills-bg">
+  <section id="internship">
+    <div class="section-label">Experience</div>
+    <h2>Internship</h2>
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-org-name">AIMERS</div>
+        <div class="exp-period">May 2024 – July 2024</div>
+      </div>
+      <div>
+        <div class="exp-title">Rubik's Cube Solver — Intern</div>
+        <div class="exp-sub">Computer Vision &amp; Python Development</div>
+        <ul class="exp-points">
+          <li>Built a fully functional Rubik's Cube Solver using Python and computer vision.</li>
+          <li>Implemented OpenCV for accurate face color detection in real time.</li>
+          <li>Applied Kociemba's algorithm to find the optimal solving sequence.</li>
+          <li>Improved system efficiency through iterative image processing and performance optimization.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="section-wrap">
+  <section id="education">
+    <div class="section-label">Education</div>
+    <h2>Academic Background</h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="1.5">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5"/>
+          </svg>
+        </div>
+        <div class="edu-degree">B.Tech — Information Technology</div>
+        <div class="edu-school">Lakireddy Balireddy College of Engineering</div>
+        <div class="edu-meta">Mylavaram, Vijayawada · Dec 2021 – Mar 2025</div>
+        <div class="edu-meta" style="margin-top:0.4rem; color:var(--accent);">GPA: 8.2</div>
+      </div>
+      <div class="edu-card reveal reveal-delay-1">
+        <div class="edu-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="1.5">
+            <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+          </svg>
+        </div>
+        <div class="edu-degree">Intermediate — MPC</div>
+        <div class="edu-school">Lakshyaa Junior Kalasala</div>
+        <div class="edu-meta">Guntur, Andhra Pradesh · Jun 2019 – Mar 2021</div>
+        <div class="edu-meta" style="margin-top:0.4rem; color:var(--accent);">94%</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="section-wrap skills-bg">
+  <section>
+    <div class="two-col">
+      <div>
+        <div class="section-label">Certifications</div>
+        <h2 style="font-size:1.8rem; margin-bottom:2rem;">Certificates</h2>
+        <div class="cert-list reveal">
+          <div class="cert-item"><span class="cert-dot"></span>Data Analytics — Infosys Foundation Finishing for Employability Program</div>
+          <div class="cert-item"><span class="cert-dot"></span>Java Full Stack — Wipro TalentNext</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Activities</div>
+        <h2 style="font-size:1.8rem; margin-bottom:2rem;">Co-Curricular</h2>
+        <ul class="activities-list reveal">
+          <li>One-week workshop on Machine Learning and IoT</li>
+          <li>One-week workshop on Web Development</li>
+          <li>Coding contest — Winter Notch-2K22, VR Siddhartha College of Engineering</li>
+          <li>NSS Volunteer</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="section-wrap">
+  <section id="contact">
+    <div class="contact-wrap">
+      <div class="section-label" style="text-align:center;">Let's Connect</div>
+      <h2 style="text-align:center; margin-bottom:1rem;">Open to <em>opportunities</em></h2>
+      <p style="color:var(--muted); max-width:460px; margin:0 auto 2.5rem; font-size:1rem;">
+        Actively seeking entry-level software engineering roles. If you think I'd be a good fit,
+        I'd love to hear from you.
+      </p>
+      <a class="btn btn-primary" href="mailto:gogireddyyaswanthi@gmail.com">Send a Message</a>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:gogireddyyaswanthi@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/>
+          </svg>
+          Email
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/gogireddy-yaswanthi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="3"/>
+            <path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a class="contact-link" href="tel:+919014484100">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 16.92A17.24 17.24 0 0115.05 22C6.72 22 2 17.28 2 8.95A17.24 17.24 0 017.08 2l3.5 3.5-2 3 1.5 1.5a11 11 0 005.42 5.42l1.5 1.5 3-2 3.5 3.5z"/>
+          </svg>
+          +91 90144 84100
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  &copy; 2025 Gogireddy Yaswanthi · Dornala, Andhra Pradesh
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
